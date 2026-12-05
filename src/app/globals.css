@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --paper: #f3efe6;
+  --ink: #1d1915;
+  --muted: #5c5348;
+  --line: #ddd4c6;
+  --teal: #1a6560;
+  --teal-soft: #e7f4f2;
+  --clay: #8d4030;
+  --card: #fffdf9;
+  --on-teal: #f5fffd;
+  --glow: rgba(26, 101, 96, 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #131210;
+  --ink: #f3eee6;
+  --muted: #c4b8a8;
+  --line: #34302a;
+  --teal: #9edfd6;
+  --teal-soft: #1c3330;
+  --clay: #f0b2a4;
+  --card: #1c1a17;
+  --on-teal: #10211f;
+  --glow: rgba(158, 223, 214, 0.08);
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-clay: var(--clay);
+  --color-card: var(--card);
+  --color-on-teal: var(--on-teal);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--paper);
+  background-image: radial-gradient(1000px 420px at 0% -10%, var(--glow), transparent 55%);
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+::selection {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 50;
+  border-radius: 0.6rem;
+  background: var(--teal);
+  color: var(--on-teal);
+  padding: 0.5rem 0.8rem;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.field,
+.area,
+.select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 0.8rem;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+}
+
+.area {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font-size: 0.925rem;
+  font-weight: 650;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.btn-small {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.banner {
+  border-radius: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.banner-error {
+  background: color-mix(in srgb, var(--clay) 14%, var(--card));
+  color: var(--ink);
+  border: 1px solid var(--clay);
+}
+
+.banner-ok {
+  background: var(--teal-soft);
+  color: var(--ink);
+  border: 1px solid var(--teal);
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.nav-link[aria-current="page"],
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.link {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+table.data th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+table.data th,
+table.data td {
+  padding: 0.7rem 0.45rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.prose-local p + p,
+.prose-local h2,
+.prose-local h3 {
+  margin-top: 1rem;
+}
+
+.prose-local h2,
+.prose-local h3 {
+  font-size: 1.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
